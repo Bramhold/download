@@ -1,0 +1,27 @@
+# Publishes an installer pushed to an "upload/<version>" branch as release v<version>, then deletes the branch.
+# The installer arrives in parts (each under GitHub's 100 MB file limit) with its SHA-256; nothing else is published.
+name: publish
+on:
+  push:
+    branches: ['upload/*']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble and check
+        run: |
+          cat part.* > Bramhold-Setup.exe
+          echo "$(cat sha256)  Bramhold-Setup.exe" | sha256sum -c -
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="${GITHUB_REF_NAME#upload/}"
+          gh release create "v$v" Bramhold-Setup.exe --repo "$GITHUB_REPOSITORY" --title "Bramhold $v" --notes "Bramhold $v for Windows. Download it from https://bramhold.com" --latest
+      - name: Remove the upload branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$GITHUB_REF_NAME"
