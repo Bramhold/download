@@ -39,7 +39,7 @@
     <p>Build your town from a muddy hamlet to a crowned capital, train an army, take castles and valleys, and band together with other lords in alliances, all in one shared realm.</p>
     <div class="dl">
       <a class="btn" id="download" href="https://github.com/Bramhold/download/releases/latest/download/Bramhold-Setup.exe">⬇&nbsp; Download for Windows</a>
-      <span class="small" id="size">Windows 10 or 11 · about 150 MB</span>
+      <span class="small" id="size">Windows 10 or 11 · about 200 MB</span>
     </div>
     <div class="status" id="status"><span class="dot"></span><span id="status-text">Realm online · version 0.7.0</span></div>
     <ol>
@@ -57,6 +57,8 @@
   // The realm's live status: the official server answers /health with its version.
   fetch('https://play.bramhold.com/health', {cache:'no-store'}).then(r => r.json()).then(d => {
     document.getElementById('status-text').textContent = 'Realm online · version ' + (d.build || '');
+    // The download's size comes from the same answer, so it stays right after every update.
+    if (d.player && d.player.size) document.getElementById('size').textContent = 'Windows 10 or 11 · about ' + Math.round(d.player.size / 1e6) + ' MB';
   }).catch(() => {
     document.getElementById('status').classList.add('off');
     document.getElementById('status-text').textContent = 'Realm offline right now · you can still download';
