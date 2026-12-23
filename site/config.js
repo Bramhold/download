@@ -1,13 +1,13 @@
 window.BRAMHOLD_WEBSITE = {
   "release": {
-    "build": "0.9.3",
-    "size": 461813296,
-    "sha256": "b7dff3627cc655b2a7fbc3cf16e8b12ad40bc5760999f35a89ad925c43ed0483",
-    "url": "https://github.com/Bramhold/download/releases/download/v0.9.3/Bramhold-Setup.exe"
+    "build": "0.9.4",
+    "size": 461839376,
+    "sha256": "f004ae597a9f82c73085df49aa27bb129b8e4712cec6a6a611ec4c509e07ff30",
+    "url": "https://github.com/Bramhold/download/releases/download/v0.9.4/Bramhold-Setup.exe"
   },
   "healthUrl": "https://play.bramhold.com/health",
   "autoHealth": true,
-  "releaseDate": "Dec 22, 2026",
+  "releaseDate": "Dec 23, 2026",
   "stages": [
     {
       "name": "Founding settlement",
