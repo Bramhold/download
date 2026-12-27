@@ -36,3 +36,13 @@
 @media(max-width:360px){.header .btn{padding:10px 8px;font-size:11px}.wordmark img{width:118px}.nav-controls{gap:4px}.gallery{grid-template-columns:1fr}.hero h1{font-size:38px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.btn:hover{transform:none}.hero-video{visibility:hidden}}
 @media print{.header,.topline,.footer,.motion-toggle,.hero-video,.actions,.filters,.nav-controls,.side-nav{display:none!important}body{background:white;color:#111}.container{max-width:none;padding-inline:0}.card,.article-panel,.download-card,.status-card,.release-entry{box-shadow:none;background:white;color:#111;border-color:#aaa}h1,h2,h3,h4,p,li,a{color:#111!important}.page-hero,.hero,.cta-band{background:white!important;min-height:auto}.page-hero::after,.hero::after,.cta-band::after{display:none}.section{padding:20px 0}.print-only{display:block}}
+
+/* 0.10.0: the two downloads side by side, and the code that opens the page on a phone */
+.platforms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.platform{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:26px;border:1px solid var(--line);background:radial-gradient(ellipse at 97% 3%,#51473177,transparent 54%),linear-gradient(160deg,#202e25,#141d18);box-shadow:var(--shadow)}
+.platform h2,.platform p{margin:0}
+.scan{display:flex;gap:18px;align-items:center;margin:20px 0}
+.scan img{flex:none;border-radius:6px}
+.scan h3,.scan p{margin:0 0 6px}
+#windows,#android{scroll-margin-top:90px}
+@media(max-width:760px){.platforms{grid-template-columns:1fr}.platform:last-child{order:-1}.scan{align-items:flex-start}.scan img{width:104px;height:104px}}
