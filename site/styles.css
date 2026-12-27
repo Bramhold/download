@@ -46,3 +46,23 @@
 .scan h3,.scan p{margin:0 0 6px}
 #windows,#android{scroll-margin-top:90px}
 @media(max-width:760px){.platforms{grid-template-columns:1fr}.platform:last-child{order:-1}.scan{align-items:flex-start}.scan img{width:104px;height:104px}}
+
+/* Bawk 2026-12-27: the Android download stands out on the home page, above all on a phone */
+.btn.big{font-size:18px;padding:17px 26px;min-height:58px;justify-content:center}
+.phone-band{background:linear-gradient(160deg,#22302a,#121a17);border-bottom:1px solid #6d5a3a}
+.phone-band>.container{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) auto;gap:34px;align-items:center;padding-block:34px}
+.phone-band-pic img{display:block;width:100%;height:auto;border:1px solid var(--line);box-shadow:var(--shadow)}
+.phone-band h2{margin:12px 0 8px}.phone-band p{margin:0}
+.phone-steps{margin:16px 0 18px;padding-left:22px;line-height:1.7}
+.phone-band .actions{align-items:center}.phone-band .caption{margin-top:12px}
+.phone-band-qr{display:grid;justify-items:center;gap:8px}.phone-band-qr img{border-radius:6px}
+@media(max-width:1000px){.phone-band>.container{grid-template-columns:1fr 1fr}.phone-band-qr{display:none}}
+@media(max-width:760px){
+.wide-only{display:none!important}
+.hero .hero-meta{display:none}
+.phone-get{display:block}.phone-get .btn.big{display:flex;width:100%;font-size:20px;min-height:64px}
+.hero-copy .phone-get p{margin:11px 0 16px;font-size:15px;text-align:center}.phone-get p a{color:#ffe3a0;text-decoration:underline}
+.phone-band>.container{grid-template-columns:1fr;gap:20px;padding-block:26px 30px}
+.phone-band .actions{flex-direction:column;align-items:stretch;gap:14px}.phone-band .btn.big{width:100%;font-size:20px;min-height:64px}.phone-band .actions .text-link{align-self:center}.phone-band .caption{text-align:center}
+.first-on-phone{order:-1;flex-basis:100%!important}
+}
